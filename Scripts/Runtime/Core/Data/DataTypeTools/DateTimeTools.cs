@@ -7,47 +7,6 @@ namespace Extenity.DataToolbox
 
 	public static class DateTimeTools
 	{
-		public static DateTime StartOfWeek(this DateTime dt, DayOfWeek startOfWeek)
-		{
-			int diff = startOfWeek - dt.DayOfWeek;
-			return dt.AddDays(diff).Date;
-		}
-
-		public static DateTime StartOfYear(this DateTime dt)
-		{
-			return dt.StartOfMonth().AddMonths(-(dt.Month - 1));
-		}
-
-		public static DateTime EndOfYear(this DateTime dt)
-		{
-			return dt.StartOfMonth().AddMonths(12 - dt.Month);
-		}
-
-		public static DateTime StartOfMonth(this DateTime dt)
-		{
-			return dt.AddDays(-(dt.Day - 1));
-		}
-
-		public static DateTime EndOfMonth(this DateTime dt)
-		{
-			return dt.AddMonths(1).AddDays(-dt.Day);
-		}
-
-		public static DateTime StartOfDay(this DateTime dt)
-		{
-			return dt.AddHours(-dt.Hour).AddMinutes(-dt.Minute).AddSeconds(-dt.Second);
-		}
-
-		public static DateTime EndOfDay(this DateTime dt)
-		{
-			return dt.AddHours(23 - dt.Hour).AddMinutes(59 - dt.Minute).AddSeconds(59 - dt.Second);
-		}
-
-		public static DateTime ClearTime(this DateTime dt)
-		{
-			return dt.StartOfDay();
-		}
-
 		#region Day Of Week
 
 		public static int ToIndexStartingAtSunday(this DayOfWeek dayOfWeek)
