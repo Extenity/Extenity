@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace Extenity.DataToolbox
 {
@@ -136,24 +137,62 @@ namespace Extenity.DataToolbox
 
 		#region Formatted String
 
-		public static string ToFullDateTimeForFilename(this DateTime datetime)
+		// All of these write with the invariant culture, so the text is the same whatever the culture of the
+		// machine: the year is always Gregorian, the digits are always ASCII, and the ':' of the display formats
+		// is always a colon (a custom format writes the culture's time separator in place of ':').
+
+		/// <summary>"2026.12.06 14:05:33"</summary>
+		public static string ToDottedDateTime(this DateTime dateTime)
 		{
-			return $"{datetime:yyyy.MM.dd HH.mm.ss}";
+			return dateTime.ToString("yyyy.MM.dd HH:mm:ss", CultureInfo.InvariantCulture);
 		}
 
-		public static string ToFullDateTime(this DateTime datetime)
+		/// <summary>"2026.12.06 14:05:33.123"</summary>
+		public static string ToDottedDateTimeWithMilliseconds(this DateTime dateTime)
 		{
-			return $"{datetime:yyyy.MM.dd HH:mm:ss}";
+			return dateTime.ToString("yyyy.MM.dd HH:mm:ss.fff", CultureInfo.InvariantCulture);
 		}
 
-		public static string ToFullDateTimeMsecForFilename(this DateTime datetime)
+		/// <summary>"2026.12.06 14:05:33.123456"</summary>
+		public static string ToDottedDateTimeWithMicroseconds(this DateTime dateTime)
 		{
-			return $"{datetime:yyyy.MM.dd HH.mm.ss.ffff}";
+			return dateTime.ToString("yyyy.MM.dd HH:mm:ss.ffffff", CultureInfo.InvariantCulture);
 		}
 
-		public static string ToFullDateTimeMsec(this DateTime datetime)
+		/// <summary>"2026.12.06 14.05.33", usable in a file name.</summary>
+		public static string ToDottedFileNameDateTime(this DateTime dateTime)
 		{
-			return $"{datetime:yyyy.MM.dd HH:mm:ss.ffff}";
+			return dateTime.ToString("yyyy.MM.dd HH.mm.ss", CultureInfo.InvariantCulture);
+		}
+
+		/// <summary>"2026.12.06 14.05.33.123", usable in a file name.</summary>
+		public static string ToDottedFileNameDateTimeWithMilliseconds(this DateTime dateTime)
+		{
+			return dateTime.ToString("yyyy.MM.dd HH.mm.ss.fff", CultureInfo.InvariantCulture);
+		}
+
+		/// <summary>"2026.12.06 14.05.33.123456", usable in a file name.</summary>
+		public static string ToDottedFileNameDateTimeWithMicroseconds(this DateTime dateTime)
+		{
+			return dateTime.ToString("yyyy.MM.dd HH.mm.ss.ffffff", CultureInfo.InvariantCulture);
+		}
+
+		/// <summary>"2026-12-06_14-05-33", usable in a file name.</summary>
+		public static string ToDashedFileNameDateTime(this DateTime dateTime)
+		{
+			return dateTime.ToString("yyyy-MM-dd_HH-mm-ss", CultureInfo.InvariantCulture);
+		}
+
+		/// <summary>"2026-12-06_14-05-33-123", usable in a file name.</summary>
+		public static string ToDashedFileNameDateTimeWithMilliseconds(this DateTime dateTime)
+		{
+			return dateTime.ToString("yyyy-MM-dd_HH-mm-ss-fff", CultureInfo.InvariantCulture);
+		}
+
+		/// <summary>"2026-12-06_14-05-33-123456", usable in a file name.</summary>
+		public static string ToDashedFileNameDateTimeWithMicroseconds(this DateTime dateTime)
+		{
+			return dateTime.ToString("yyyy-MM-dd_HH-mm-ss-ffffff", CultureInfo.InvariantCulture);
 		}
 
 		public static string ToStringMinutesSecondsMilliseconds(this TimeSpan timeSpan)
