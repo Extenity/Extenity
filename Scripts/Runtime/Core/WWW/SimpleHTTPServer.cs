@@ -301,8 +301,8 @@ namespace Extenity.WWWToolbox
 						// Adding permanent http response headers
 						context.Response.ContentType = MimeTypes.TryGetValue(Path.GetExtension(path), out var mime) ? mime : "application/octet-stream";
 						context.Response.ContentLength64 = fileStream.Length;
-						context.Response.AddHeader("Date", DateTime.Now.ToString("r"));
-						context.Response.AddHeader("Last-Modified", File.GetLastWriteTime(path).ToString("r"));
+						context.Response.AddHeader("Date", DateTime.UtcNow.ToString("r"));
+						context.Response.AddHeader("Last-Modified", File.GetLastWriteTimeUtc(path).ToString("r"));
 						context.Response.StatusCode = (int)HttpStatusCode.OK;
 
 						// Send the data
