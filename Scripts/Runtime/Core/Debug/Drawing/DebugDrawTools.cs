@@ -359,6 +359,8 @@ namespace Extenity.DebugToolbox
 
 		#region Frustum
 
+#if UNITY_EDITOR
+		// Gizmos draw only in the editor, so this is editor-only like the OnDrawGizmos that calls it.
 		public static void DebugDrawFrustum(this Transform transform, float fovY, float maxRange, float minRange, float aspect, Color color, Vector3 center)
 		{
 			var previousMatrix = Gizmos.matrix;
@@ -371,6 +373,7 @@ namespace Extenity.DebugToolbox
 			Gizmos.matrix = previousMatrix;
 			Gizmos.color = previousColor;
 		}
+#endif
 
 		#endregion
 	}

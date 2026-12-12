@@ -9,6 +9,10 @@ using UnityEngine;
 namespace Extenity.UnityEditorToolbox
 {
 
+#if UNITY_EDITOR
+
+	// Gizmos draw only in the editor, from OnDrawGizmos and OnDrawGizmosSelected, so the whole class is editor-only
+	// like its callers.
 	public static class GizmosTools
 	{
 		#region Path
@@ -89,6 +93,8 @@ namespace Extenity.UnityEditorToolbox
 
 		#endregion
 	}
+
+#endif
 
 }
 
